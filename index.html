@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditoría Digital · Paris Burger</title>
+<style>
+  :root{
+    --bg:#faf8f5;
+    --ink:#1a1a1a;
+    --muted:#6b6b6b;
+    --line:#e6e2db;
+    --card:#ffffff;
+    --red:#c0392b;
+    --red-soft:#fdecea;
+    --amber:#b7791f;
+    --amber-soft:#fdf3e0;
+    --green:#2d7a4a;
+    --green-soft:#e8f3ec;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.6;
+    font-size:16px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.01em}
+  h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;margin-bottom:.4em}
+  h2{font-size:clamp(1.6rem,3vw,2.2rem);margin:0 0 .6em;line-height:1.15}
+  h3{font-size:1.25rem;margin-bottom:.3em}
+  p{margin-bottom:1em;color:#2a2a2a}
+  a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(192,57,43,.3)}
+  a:hover{border-color:var(--red)}
+
+  /* HERO */
+  header.hero{
+    padding:90px 0 70px;
+    border-bottom:1px solid var(--line);
+    background:
+      radial-gradient(ellipse at top right,#fff1ed 0%,transparent 60%),
+      var(--bg);
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:.78rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--red);
+    font-weight:600;
+    margin-bottom:1.5em;
+    padding:.4em .9em;
+    background:var(--red-soft);
+    border-radius:99px;
+  }
+  .hero p.lede{
+    font-size:1.25rem;
+    color:#444;
+    max-width:640px;
+    margin-top:1em;
+  }
+  .hero .meta{
+    margin-top:2.5em;
+    font-size:.9rem;
+    color:var(--muted);
+    display:flex;flex-wrap:wrap;gap:1.5em;
+  }
+  .hero .meta span strong{color:var(--ink);display:block;font-size:1rem;font-family:Georgia,serif}
+
+  /* SECTIONS */
+  section{padding:70px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .section-label{
+    font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);font-weight:600;margin-bottom:1em;
+  }
+
+  /* SCORE STRIP */
+  .score-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:8px;
+    overflow:hidden;
+    margin-top:2em;
+  }
+  .score{background:var(--card);padding:24px}
+  .score .n{font-family:Georgia,serif;font-size:2.2rem;font-weight:700;line-height:1}
+  .score .l{font-size:.82rem;color:var(--muted);margin-top:.5em}
+  .score.red .n{color:var(--red)}
+  .score.amber .n{color:var(--amber)}
+  .score.green .n{color:var(--green)}
+
+  /* PROBLEM CARDS */
+  .problems{display:flex;flex-direction:column;gap:18px;margin-top:2em}
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:28px 30px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line);
+  }
+  .card.critical::before{background:var(--red)}
+  .card.warn::before{background:var(--amber)}
+  .card .badge{
+    display:inline-block;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;
+    font-weight:600;padding:.3em .7em;border-radius:4px;margin-bottom:.8em;
+  }
+  .card.critical .badge{background:var(--red-soft);color:var(--red)}
+  .card.warn .badge{background:var(--amber-soft);color:var(--amber)}
+  .card h3{margin-bottom:.5em}
+  .card .impact{
+    margin-top:1em;padding-top:1em;border-top:1px dashed var(--line);
+    font-size:.92rem;color:#444;
+  }
+  .card .impact strong{color:var(--ink)}
+
+  /* MISSING LIST */
+  .missing{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;margin-top:2em;
+  }
+  .missing div{
+    background:var(--card);border:1px solid var(--line);
+    border-radius:8px;padding:20px;
+  }
+  .missing div h4{font-family:Georgia,serif;font-size:1.05rem;margin-bottom:.3em}
+  .missing div p{font-size:.9rem;color:var(--muted);margin:0}
+
+  /* PROPOSAL PHASES */
+  .phase{
+    display:grid;grid-template-columns:80px 1fr;gap:24px;
+    padding:24px 0;border-top:1px solid var(--line);
+  }
+  .phase:first-child{border-top:none;padding-top:.5em}
+  .phase .num{
+    font-family:Georgia,serif;font-size:2.6rem;font-weight:700;
+    color:var(--red);line-height:1;
+  }
+  .phase h3{margin-bottom:.4em}
+  .phase ul{margin:.6em 0 0;padding-left:1.2em;color:#444}
+  .phase li{margin-bottom:.3em;font-size:.95rem}
+  .phase .time{font-size:.82rem;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:.5em;font-weight:600}
+
+  /* CTA */
+  .cta{
+    background:#1a1a1a;color:#fff;
+    border-radius:14px;padding:50px 40px;margin-top:2em;text-align:center;
+  }
+  .cta h2{color:#fff}
+  .cta p{color:#cfcfcf;max-width:520px;margin:0 auto 1.5em}
+  .cta a.btn{
+    display:inline-block;background:var(--red);color:#fff;
+    padding:14px 32px;border-radius:8px;font-weight:600;
+    border:none;text-decoration:none;font-size:1rem;
+  }
+  .cta .contact{margin-top:1.5em;font-size:.9rem;color:#9a9a9a}
+  .cta .contact a{color:#fff;border-color:rgba(255,255,255,.3)}
+
+  /* SOURCES */
+  .sources{font-size:.85rem;color:var(--muted)}
+  .sources ul{list-style:none;padding:0;margin-top:.8em}
+  .sources li{margin-bottom:.3em}
+
+  footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.85rem}
+
+  /* small */
+  .kicker{color:var(--muted);font-size:.95rem;max-width:640px}
+  .pill{
+    display:inline-block;font-size:.78rem;background:var(--red-soft);color:var(--red);
+    padding:.2em .7em;border-radius:99px;font-weight:600;margin-right:.4em;
+  }
+  hr.soft{border:0;border-top:1px solid var(--line);margin:2em 0}
+
+  @media(max-width:600px){
+    header.hero{padding:60px 0 50px}
+    section{padding:50px 0}
+    .card{padding:22px}
+    .cta{padding:36px 24px}
+    .phase{grid-template-columns:1fr;gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Auditoría digital · Mayo 2026</span>
+    <h1>Paris Burger está perdiendo clientes que ya quieren comprarles.</h1>
+    <p class="lede">Tienen un producto premium, un chef francés real, quesos que nadie más usa en Buenos Aires… y una presencia digital que parece la de un kiosco. Esto es lo que un cliente potencial ve antes de pedir una hamburguesa — y lo que están dejando sobre la mesa.</p>
+    <div class="meta">
+      <span><strong>Negocio analizado</strong>Paris Burger (multi-local)</span>
+      <span><strong>Canales auditados</strong>Web, IG, FB, Google, Tripadvisor, delivery</span>
+      <span><strong>Tiempo de análisis</strong>~2 horas · datos públicos</span>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Resumen ejecutivo</div>
+    <h2>El diagnóstico en 4 números.</h2>
+    <p class="kicker">Lo que mejor resume el estado actual:</p>
+    <div class="score-grid">
+      <div class="score red">
+        <div class="n">0</div>
+        <div class="l">Web propia. Toda la marca vive alquilada en Instagram y apps de delivery.</div>
+      </div>
+      <div class="score red">
+        <div class="n">3+</div>
+        <div class="l">Cuentas de Instagram bajo el nombre "Paris Burger". El cliente no sabe cuál seguir.</div>
+      </div>
+      <div class="score amber">
+        <div class="n">20</div>
+        <div class="l">Reseñas en Tripadvisor en 5+ años. La nota es 4.9, pero nadie las ve.</div>
+      </div>
+      <div class="score amber">
+        <div class="n">33</div>
+        <div class="l">Posts totales en @pburger.alto. Volumen muy bajo para gastronomía.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Lo que está roto</div>
+    <h2>7 problemas que están costando ventas hoy.</h2>
+    <p class="kicker">Ordenados por urgencia. Los 5 primeros son los que más sangran caja.</p>
+
+    <div class="problems">
+
+      <div class="card critical">
+        <span class="badge">Crítico · #1</span>
+        <h3>No existe web propia</h3>
+        <p>Toda la marca depende de Instagram y de Rappi/PedidosYa. Eso significa:</p>
+        <ul style="margin-left:1.2em;color:#444">
+          <li>Se paga <strong>25-35% de comisión</strong> en cada pedido de delivery por no tener canal directo.</li>
+          <li>El tráfico orgánico de Google ("hamburguesa francesa Palermo", "raclette burger Buenos Aires") va íntegro a la competencia.</li>
+          <li>Si Instagram suspende la cuenta mañana, el negocio digital desaparece. Sin email, sin base de datos, sin activo propio.</li>
+        </ul>
+        <div class="impact"><strong>Impacto estimado:</strong> entre 15% y 30% del ticket de delivery se está regalando a plataformas que podrían convertirse en margen propio con un sitio + checkout simple.</div>
+      </div>
+
+      <div class="card critical">
+        <span class="badge">Crítico · #2</span>
+        <h3>Fragmentación de marca: 3 cuentas distintas, ninguna gana</h3>
+        <p>Hay al menos tres cuentas de Instagram bajo el nombre Paris Burger: <strong>@pburger.alto</strong>, <strong>@parisburgerba</strong>, y otras variantes confundibles tipo @altoburger_. Un cliente que probó la hamburguesa en Alto Palermo no sabe a cuál seguir.</p>
+        <div class="impact"><strong>Impacto:</strong> seguidores diluidos en 3 audiencias chicas en vez de una grande, contenido duplicado o ausente, y reseñas repartidas que no construyen autoridad en ningún lado.</div>
+      </div>
+
+      <div class="card critical">
+        <span class="badge">Crítico · #3</span>
+        <h3>Google Maps desactualizado o sin optimizar por local</h3>
+        <p>La ficha principal apunta al local original de Suipacha 180 (Microcentro), con info y horarios viejos. Los locales nuevos (Palermo, Villa Crespo, shoppings) o no tienen ficha propia o están duplicados. <strong>Google Maps es el canal #1 de descubrimiento local para gastronomía</strong>, y está abandonado.</p>
+        <div class="impact"><strong>Impacto:</strong> cada local pierde decenas de búsquedas geolocalizadas por día. "Hamburguesería cerca mío" no los muestra.</div>
+      </div>
+
+      <div class="card critical">
+        <span class="badge">Crítico · #4</span>
+        <h3>Solo 20 reseñas en Tripadvisor (con 4.9 de nota)</h3>
+        <p>Tienen una calificación excelente pero <strong>volumen ridículo</strong> para un negocio con 5+ años. No hay sistema activo de pedir reseñas a clientes felices. Lo mismo probablemente en Google Reviews. En decisión de compra de shopping, el cliente compara estrellas + número de reseñas — y pierden contra cualquier cadena.</p>
+        <div class="impact"><strong>Impacto:</strong> un competidor con 4.3 y 1.500 reseñas convierte mejor que ellos con 4.9 y 20.</div>
+      </div>
+
+      <div class="card critical">
+        <span class="badge">Crítico · #5</span>
+        <h3>Posicionamiento premium completamente desperdiciado</h3>
+        <p>El diferencial es enorme y nadie lo está contando:</p>
+        <ul style="margin-left:1.2em;color:#444">
+          <li>Chef francés real (Christophe Arrighi).</li>
+          <li>Quesos franceses auténticos: raclette, reblochon, morbier, brie, camembert.</li>
+          <li>Naming de carta con identidad: Lyonnais, Montmartre, Quartier Latin, Rívoli.</li>
+        </ul>
+        <p>Esto es <strong>casual fine-dining</strong> disfrazado de hamburguesería. La comunicación actual no lo refleja: se ve igual que cualquier burger joint local.</p>
+        <div class="impact"><strong>Impacto:</strong> tickets más bajos de los que el producto justifica + clientes que no entienden por qué deberían pagar más que en la cadena de al lado.</div>
+      </div>
+
+      <div class="card warn">
+        <span class="badge">Importante · #6</span>
+        <h3>Información comercial desactualizada en directorios externos</h3>
+        <p>carta.menu, Foursquare y otros listan precios viejos (rangos de hace varios años). Cuando el cliente llega al local con esas expectativas, hay fricción y desconfianza. Nadie hizo un barrido de actualización.</p>
+        <div class="impact"><strong>Impacto:</strong> fricción de confianza en el momento de mayor intención de compra.</div>
+      </div>
+
+      <div class="card warn">
+        <span class="badge">Importante · #7</span>
+        <h3>Frecuencia de contenido muy baja</h3>
+        <p>33 posts totales en la cuenta principal de un local activo. Para 2026, gastronomía premium publica 4-8 veces por semana (reels de producto, behind-the-scenes con el chef, reseñas, etc.). El algoritmo castiga la baja frecuencia, y el feed parece abandonado.</p>
+        <div class="impact"><strong>Impacto:</strong> alcance orgánico bajo, percepción de marca poco viva, ningún cliente nuevo descubriéndolos por IG.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Lo que les falta</div>
+    <h2>Activos que cualquier negocio gastronómico de este nivel ya tiene.</h2>
+    <div class="missing">
+      <div><h4>Sitio web propio</h4><p>Aunque sea una landing simple con menú, locales, pedido directo y reservas.</p></div>
+      <div><h4>Sistema de pedido directo</h4><p>WhatsApp Business + link de pago, o checkout simple. Sin comisión.</p></div>
+      <div><h4>Fichas de Google Business por local</h4><p>Optimizadas, con fotos profesionales, horarios reales, posts semanales.</p></div>
+      <div><h4>Captura de email/WhatsApp</h4><p>Para fidelización, lanzamientos, ofertas a clientes que ya probaron.</p></div>
+      <div><h4>Flujo automatizado de reseñas</h4><p>QR en mesa + mensaje post-delivery que pide review. 10x más reseñas en 60 días.</p></div>
+      <div><h4>Calendario editorial de contenido</h4><p>Reels semanales con el chef, plato a plato, historia de marca francesa.</p></div>
+      <div><h4>Identidad visual unificada</h4><p>Una cuenta principal + sub-cuentas claramente nombradas por local.</p></div>
+      <div><h4>Programa de cliente recurrente</h4><p>Tarjeta digital, recompensa a la 5ta hamburguesa, cross-sell de combos.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-label">Propuesta de trabajo</div>
+    <h2>Cómo lo resolvemos, en 3 fases.</h2>
+    <p class="kicker">No hace falta hacerlo todo de golpe. Esto es lo que recomendamos atacar primero, y en qué orden.</p>
+
+    <div style="margin-top:2em">
+
+      <div class="phase">
+        <div class="num">01</div>
+        <div>
+          <div class="time">Mes 1 · Fundaciones</div>
+          <h3>Web, Google y unificación de marca</h3>
+          <ul>
+            <li>Sitio web propio con menú, locales, pedido directo y reservas.</li>
+            <li>Ficha de Google Business optimizada por cada local + reclamación de duplicados.</li>
+            <li>Auditoría y limpieza de cuentas Instagram: una principal, sub-cuentas claras.</li>
+            <li>Actualización de info en directorios externos (carta.menu, Foursquare, TripAdvisor, etc.).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="num">02</div>
+        <div>
+          <div class="time">Mes 2 · Contenido y reputación</div>
+          <h3>Flujo de reseñas + sistema de contenido</h3>
+          <ul>
+            <li>QR en mesa y mensaje post-delivery para pedir reseñas. Objetivo: 10x el volumen en 60 días.</li>
+            <li>Calendario editorial de 3 reels/semana + 4 posts: producto, chef, historia, social proof.</li>
+            <li>Reposicionamiento de marca: comunicar el ángulo "casual fine-dining francés" en bio, fotos y captions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="num">03</div>
+        <div>
+          <div class="time">Mes 3 · Fidelización y margen</div>
+          <h3>Cliente recurrente y reducción de comisiones de delivery</h3>
+          <ul>
+            <li>Programa de fidelidad simple (tarjeta digital o app ligera).</li>
+            <li>Captura de email/WhatsApp en cada interacción → newsletter mensual + ofertas.</li>
+            <li>Migración progresiva de delivery propio para reducir comisión Rappi/PedidosYa.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>¿Hablamos 20 minutos?</h2>
+      <p>Esta auditoría se hizo solo con datos públicos en 2 horas. Con acceso real al negocio (métricas, ticket promedio, márgenes) la propuesta se afina mucho más. Sin compromiso.</p>
+      <a href="mailto:thejourneymax@gmail.com?subject=Auditor%C3%ADa%20Paris%20Burger" class="btn">Agendar una llamada</a>
+      <div class="contact">
+        <a href="mailto:thejourneymax@gmail.com">thejourneymax@gmail.com</a> · <a href="https://wa.me/5491122965773">+54 11 2296 5773</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sources">
+  <div class="wrap">
+    <div class="section-label">Fuentes consultadas</div>
+    <ul>
+      <li>Instagram: @pburger.alto, @parisburgerba</li>
+      <li>Tripadvisor — Paris Burger (Suipacha 180)</li>
+      <li>carta.menu, Rappi, PedidosYa, Foursquare</li>
+      <li>Reseña Sir Chandler (2018), Infobae "28 mejores hamburgueserías"</li>
+      <li>Google Maps — ficha "paris burger buenos aires"</li>
+    </ul>
+    <p style="margin-top:1.5em;font-size:.8rem">Mayo 2026 · Datos públicos a la fecha de análisis. Contacto: <a href="mailto:thejourneymax@gmail.com">thejourneymax@gmail.com</a> · +54 11 2296 5773</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 · Auditoría preparada de forma independiente · No afiliada a Paris Burger</div>
+</footer>
+
+</body>
+</html>
